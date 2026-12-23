@@ -3,77 +3,134 @@
 # 🌐 Live Site Link: https://university-management-system-fronte-eta.vercel.app/
 **Steps 1–5 ready starter** for the B7A6 University Management System assignment.
 
-## Features included (Steps 1–5)
 
-1. **Project scaffolding** — Next.js 15 (App Router) + TypeScript + Tailwind CSS
-2. **Root layout + Theme system** — Light / Dark toggle on every page (`next-themes`)
-3. **Auth foundation** — Email/Password login + Google login placeholder, Zustand auth store, JWT cookie handling
-4. **Role-based Dashboard Shell** — Student, Instructor, Admin, Finance dashboards with protected routes
-5. **API client + Payment stubs** — Axios instance, interceptors, Stripe + bKash payment API placeholders
+# 🎓 UniPortal — University Management System
 
-## Demo credentials (no backend required)
+> A full-stack **University Management System** for students, faculty, and administrative staff — courses, enrollment, attendance, exams & results, tuition fees, dual payment gateways (**Stripe + bKash**), notices, and role-based dashboards.
 
-| Role    | Email                     | Password     |
-|---------|---------------------------|--------------|
-| Admin   | admin@university.edu      | Admin@123    |
-| Student | student@university.edu    | Student@123  |
+**Live Demo:** [https://university-management-system-fronte-eta.vercel.app](https://university-management-system-fronte-eta.vercel.app)
 
-## Quick start
-
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Copy env
-cp .env.example .env.local
-
-# 3. Run
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000)
-
-## Project structure
-
-```
-src/
-├── app/
-│   ├── layout.tsx          # Root layout + ThemeProvider
-│   ├── page.tsx            # Landing
-│   ├── login/              # Email + Google login
-│   ├── register/
-│   └── dashboard/
-│       ├── student/
-│       ├── instructor/
-│       ├── admin/
-│       └── finance/
-├── components/
-│   ├── layout/DashboardShell.tsx
-│   ├── ThemeProvider.tsx
-│   ├── ThemeToggle.tsx
-│   └── Providers.tsx       # React Query
-├── lib/
-│   ├── api.ts              # Axios + domain APIs
-│   └── utils.ts
-├── store/
-│   └── authStore.ts        # Zustand + persist
-└── types/
-    └── index.ts
-```
-
-## Roles supported
-
-- `STUDENT`
-- `INSTRUCTOR`
-- `DEPARTMENT_ADMIN`
-- `REGISTRAR`
-- `FINANCE`
-- `SUPER_ADMIN`
-
-## Next steps (6–12)
-
-See the 12-step plan in the conversation / project docs.
+![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![Prisma](https://img.shields.io/badge/Prisma-PostgreSQL-2D3748?logo=prisma)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?logo=tailwind-css)
+![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?logo=vercel)
 
 ---
 
-Built for the University Management System backend assignment.
+## ✨ Features
+
+### Public
+- Modern landing page, programs, courses, admissions & pricing
+- Notices board with PDF support
+- Contact form
+- Google Sign-In (GIS)
+- Scientific calculator & calendar utilities
+
+### Student
+- Dashboard overview
+- Course browse & enrollment
+- Attendance marking
+- Results & transcript (PDF-ready)
+- Fees & payment history
+- Pay tuition via **Stripe** or **bKash**
+
+### Instructor
+- Assigned courses & sections
+- Student lists
+- Attendance tools
+- **Marks entry** (Mid / Final / Assignment / CT / Class)
+- Auto grade & grade-point calculation
+
+### Department Admin
+- Department courses, faculty & students
+- Sections & enrollment overview
+- Results & notices
+
+### Registrar
+- Enrollment control
+- Academic records & transcripts support
+
+### Finance
+- Payment ledger (Stripe + bKash)
+- Invoices, student fees, refunds & reports
+
+### Admin
+- Full user management (roles, delete)
+- Students, instructors, departments, courses, programs
+- Enrollment & results overview
+- Payments, notices, contact inbox
+
+### Super Admin
+- Everything Admin can do
+- Manage **ADMIN** accounts
+- System flags & audit-style overview
+- Highest privilege control center
+
+---
+
+## 👥 Roles
+
+| Role | Dashboard |
+|------|-----------|
+| `STUDENT` | `/dashboard/student` |
+| `INSTRUCTOR` | `/dashboard/instructor` |
+| `DEPARTMENT_ADMIN` | `/dashboard/department` |
+| `REGISTRAR` | `/dashboard/registrar` |
+| `FINANCE` | `/dashboard/finance` |
+| `ADMIN` | `/dashboard/admin` |
+| `SUPER_ADMIN` | `/dashboard/super-admin` |
+
+> **Note:** `ADMIN` and `SUPER_ADMIN` **cannot** be created via public registration. Use official credentials to sign in.
+
+---
+
+## 🔑 Demo Credentials
+
+| Role | Email | Password |
+|------|--------|----------|
+| Student | `student1@gmail.com` | `10245487` |
+| Instructor | `instructor1@gmail.com` | `10245487` |
+| Department Admin | `department_admin1@gmail.com` | `10245487` |
+| Registrar | `registrar1@gmail.com` | `10245487` |
+| Finance | `finance1@gmail.com` | `10245487` |
+| Admin | `admin_uni_portal1@gmail.com` | `10245487` |
+| Super Admin | `super_admin_uni_portal1@gmail.com` | `10245487` |
+| Super Admin | `super_admin_uni_portal2@gmail.com` | `10245487` |
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Framework | **Next.js 15** (App Router) |
+| Language | **TypeScript** |
+| UI | **Tailwind CSS**, Lucide Icons |
+| Auth | JWT + Google Identity Services |
+| ORM | **Prisma** |
+| Database | **PostgreSQL** (Prisma Data Platform) |
+| Payments | **Stripe** Checkout + **bKash** Tokenized (sandbox) |
+| Upload | ImgBB (avatars / assets) |
+| Deploy | **Vercel** |
+
+---
+
+## 📁 Project Structure (high level)
+
+```text
+src/
+├── app/
+│   ├── api/v1/          # REST API routes
+│   ├── dashboard/       # Role-based dashboards
+│   ├── payment/         # Stripe / bKash flows
+│   ├── login/ register/
+│   ├── courses/ programs/ pricing/ notices/
+│   └── ...
+├── components/
+│   ├── layout/          # Navbar, Footer, DashboardShell
+│   └── ...
+├── lib/                 # prisma, auth, stripe, bkash helpers
+├── store/               # Zustand auth store
+prisma/
+└── schema.prisma
