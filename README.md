@@ -118,22 +118,23 @@
 
 ## 📁 Project Structure (high level)
 
-
+```
 src/
 ├── app/
-│   ├── api/v1/          # REST API routes
-│   ├── dashboard/       # Role-based dashboards
-│   ├── payment/         # Stripe / bKash flows
+│   ├── api/v1/                 # REST API routes
+│   ├── dashboard/              # Role-based dashboards
+│   ├── payment/                # Stripe / bKash flows
 │   ├── login/ register/
 │   ├── courses/ programs/ pricing/ notices/
 │   └── ...
 ├── components/
-│   ├── layout/          # Navbar, Footer, DashboardShell
+│   ├── layout/                 # Navbar, Footer, DashboardShell
 │   └── ...
-├── lib/                 # prisma, auth, stripe, bkash helpers
-├── store/               # Zustand auth store
+├── lib/                        # prisma, auth, stripe, bkash helpers
+└── store/                      # Zustand auth store
 prisma/
 └── schema.prisma
+```
 
 
 
