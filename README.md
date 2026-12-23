@@ -1,7 +1,6 @@
 # UniPortal — University Management System 
 ![Preview](public/images/liveWebsite.png)
 # 🌐 Live Site Link: https://university-management-system-fronte-eta.vercel.app/
-**Steps 1–5 ready starter** for the B7A6 University Management System assignment.
 
 
 # 🎓 UniPortal — University Management System
