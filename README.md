@@ -1,4 +1,5 @@
-# UniPortal — University Management System (Frontend Starter)
+# UniPortal — University Management System 
+
 
 **Steps 1–5 ready starter** for the B7A6 University Management System assignment.
 
