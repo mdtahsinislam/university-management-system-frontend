@@ -118,7 +118,7 @@
 
 ## 📁 Project Structure (high level)
 
-```text
+
 src/
 ├── app/
 │   ├── api/v1/          # REST API routes
