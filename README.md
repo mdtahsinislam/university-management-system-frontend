@@ -83,22 +83,7 @@
 
 > **Note:** `ADMIN` and `SUPER_ADMIN` **cannot** be created via public registration. Use official credentials to sign in.
 
----
 
-## 🔑 Demo Credentials
-
-| Role | Email | Password |
-|------|--------|----------|
-| Student | `student1@gmail.com` | `10245487` |
-| Instructor | `instructor1@gmail.com` | `10245487` |
-| Department Admin | `department_admin1@gmail.com` | `10245487` |
-| Registrar | `registrar1@gmail.com` | `10245487` |
-| Finance | `finance1@gmail.com` | `10245487` |
-| Admin | `admin_uni_portal1@gmail.com` | `10245487` |
-| Super Admin | `super_admin_uni_portal1@gmail.com` | `10245487` |
-| Super Admin | `super_admin_uni_portal2@gmail.com` | `10245487` |
-
----
 
 ## 🛠️ Tech Stack
 
