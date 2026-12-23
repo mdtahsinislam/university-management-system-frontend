@@ -1,0 +1,81 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1004 >>
+stream
+BT
+/F1 12 Tf
+14 TL
+/F1 16 Tf
+50 750 Td
+(final) Tj
+/F1 11 Tf
+0 -24 Td
+() Tj
+0 -14 Td
+(To push your updated code and the new PDF resume to your existing GitHub reposit) Tj
+0 -14 Td
+(ory, run these three commands in PowerShell:) Tj
+0 -14 Td
+( ) Tj
+0 -14 Td
+(```powershell) Tj
+0 -14 Td
+(git add .) Tj
+0 -14 Td
+(git commit -m "Update Hero section and add new resume PDF") Tj
+0 -14 Td
+(git push origin main) Tj
+0 -14 Td
+( ) Tj
+0 -14 Td
+(```) Tj
+0 -14 Td
+( ) Tj
+0 -14 Td
+(### What each command does:) Tj
+0 -14 Td
+( ) Tj
+0 -14 Td
+(1. `git add .` — Stages both your modified `Hero.tsx` and the new untracked PDF ) Tj
+0 -14 Td
+(file.) Tj
+0 -14 Td
+(2. `git commit -m "..."` — Saves the changes with a short description.) Tj
+0 -14 Td
+(3. `git push origin main` — Uploads the changes to the `main` branch of your exi) Tj
+0 -14 Td
+(sting GitHub repository.) Tj
+0 -14 Td
+( ) Tj
+0 -14 Td
+(After running them, you can run `git status` to verify it says `nothing to commi) Tj
+0 -14 Td
+(t, working tree clean`.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001297 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1367
+%%EOF

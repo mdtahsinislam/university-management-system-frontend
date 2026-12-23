@@ -1,0 +1,245 @@
+//D:\university-management-system-frontend\prisma\schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  INSTRUCTOR
+  DEPARTMENT_ADMIN
+  REGISTRAR
+  FINANCE
+  ADMIN
+  SUPER_ADMIN
+}
+
+model User {
+  id       String  @id @default(cuid())
+  name     String
+  email    String  @unique
+  password String?
+  phone    String?
+  avatar   String?
+  role     Role    @default(STUDENT)
+  googleId String? @unique
+
+  // Transcript information
+  studentId String? @unique
+  program   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  attendances   Attendance[]
+  enrollments   Enrollment[]
+  payments      Payment[]
+  results       Result[]
+  CalendarEvent CalendarEvent[]
+}
+
+model Attendance {
+  id        String   @id @default(cuid())
+  userId    String
+  email     String
+  studentId String
+  date      DateTime
+  status    String   @default("PRESENT")
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([date])
+}
+
+model Enrollment {
+  id          String   @id @default(cuid())
+  userId      String
+  email       String
+  studentId   String
+  courseCode  String
+  courseTitle String?
+  date        DateTime
+  status      String   @default("ENROLLED")
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseCode])
+  @@index([userId])
+  @@index([courseCode])
+}
+
+model Payment {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  planName String
+  amount   Float
+  currency String  @default("BDT")
+  period   String?
+
+  method String // "stripe" | "bkash"
+  status String @default("pending") // pending | completed | failed | cancelled
+
+  // Stripe
+  stripeSessionId String?
+  stripePaymentId String?
+
+  // bKash
+  bkashPaymentId String?
+  bkashTrxId     String?
+  bkashInvoice   String?
+
+  metadata  Json?
+  paidAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([stripeSessionId])
+  @@index([bkashPaymentId])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Result {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  studentId   String
+  email       String
+  courseCode  String
+  courseTitle String?
+  semester    String  @default("Spring 2026")
+
+  credit Int @default(3)
+
+  midterm    Float @default(0)
+  final      Float @default(0)
+  assignment Float @default(0)
+  ct         Float @default(0)
+  classMarks Float @default(0)
+
+  total      Float   @default(0)
+  grade      String?
+  gradePoint Float?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, courseCode, semester])
+  @@index([userId])
+  @@index([courseCode])
+  @@index([email])
+}
+
+model Course {
+  id         String   @id @default(cuid())
+  code       String   @unique
+  title      String
+  credits    Int      @default(3)
+  seats      Int      @default(40)
+  department String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([department])
+  @@index([code])
+}
+
+model TuitionPlan {
+  id        String   @id @default(cuid())
+  code      String? // e.g. CSE, EEE, GEN
+  name      String   @unique
+  price     String // "৳45,000" or "$1,200"
+  period    String // "per semester"
+  head      String
+  features  Json // string[]
+  highlight Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([code])
+}
+
+model Department {
+  id        String    @id @default(cuid())
+  code      String    @unique
+  name      String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  programs  Program[]
+
+  @@index([code])
+}
+
+model Program {
+  id           String     @id @default(cuid())
+  name         String
+  duration     String
+  seats        Int        @default(40)
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@unique([departmentId, name])
+  @@index([departmentId])
+}
+
+model Notice {
+  id          String   @id @default(cuid())
+  title       String
+  body        String? // text notice (optional if PDF uploaded)
+  tag         String   @default("General")
+  pdfUrl      String? // /notices/xxx.pdf or external
+  createdById String?
+  createdBy   String? // name/email snapshot
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([createdAt])
+  @@index([tag])
+}
+
+model CalendarEvent {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  category    String   @default("PERSONAL")
+  startAt     DateTime
+  endAt       DateTime
+  allDay      Boolean  @default(false)
+  color       String   @default("#6366F1")
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, startAt])
+  @@index([userId, endAt])
+}
