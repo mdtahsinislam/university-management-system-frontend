@@ -134,3 +134,52 @@ src/
 ├── store/               # Zustand auth store
 prisma/
 └── schema.prisma
+
+
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+* Node.js 18+
+* npm
+* PostgreSQL database (or Prisma-hosted Postgres)
+
+
+## 💳 Payments
+
+| Gateway | Use case |
+| :--- | :--- |
+| **Stripe** | Card payments (test mode supported) |
+
+
+Flow:
+
+1. Select plan on **Pricing**
+2. Choose **Pay with Stripe** 
+3. Complete checkout → success/cancel pages → payment stored in DB
+
+
+## 📊 Marks & grading
+
+Instructors enter:
+
+| Component | Max |
+| :--- | ---: |
+| Midterm | 20 |
+| Final | 50 |
+| Assignment | 10 |
+| CT | 10 |
+| Class | 10 |
+| **Total** | **100** |
+
+Grades (A+ → F) and grade points are calculated automatically and shown on student **Results** / **Transcript**.
+
+
+## 👤 Author
+
+**Md Tahsin Islam Chowdhury**  
+UniPortal — University Management System
+**Email: mdtahsinislam334@gmail.com**  
+
+**Live:** 🌐 [university-management-system-fronte-eta.vercel.app](https://university-management-system-fronte-eta.vercel.app)
