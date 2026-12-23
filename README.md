@@ -1,5 +1,5 @@
 # UniPortal — University Management System 
-![Preview](https://github.com/mdtahsinislam/pet-adoupt-platfrom-client/blob/3f486041a972a4361c2c4f2d061479175ec6638a/project%201.png)
+![Preview](public/images/liveWebsite.png)
 
 **Steps 1–5 ready starter** for the B7A6 University Management System assignment.
 
