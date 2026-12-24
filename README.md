@@ -1,4 +1,4 @@
-# UniPortal — University Management System 
+# 🎓 UniPortal — University Management System 
 ![Preview](public/images/liveWebsite.png)
 # 🌐 Live Site Link: https://university-management-system-fronte-eta.vercel.app/
 
